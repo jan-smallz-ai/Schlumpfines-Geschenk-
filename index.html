@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🎄 Dein Weihnachtsgeschenk</title>
+
+<style>
+:root{
+  --bg1:#0b1020;
+  --bg2:#0a2a3a;
+  --card:#0f172a;
+  --text:#e5e7eb;
+  --muted:#a7b0bf;
+  --gold:#ffd166;
+  --red:#fb7185;
+  --shadow:0 20px 60px rgba(0,0,0,.45);
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(900px 600px at 20% 10%, rgba(255,209,102,.15), transparent 60%),
+    radial-gradient(900px 600px at 80% 30%, rgba(251,113,133,.12), transparent 55%),
+    linear-gradient(160deg,var(--bg1),var(--bg2));
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+}
+
+/* Snow */
+.snow{
+  position:fixed; inset:0; pointer-events:none;
+  background:
+    radial-gradient(circle,rgba(255,255,255,.8) 1px,transparent 2px),
+    radial-gradient(circle,rgba(255,255,255,.6) 1px,transparent 2px);
+  background-size:180px 180px,260px 260px;
+  animation:snow 8s linear infinite;
+  opacity:.6;
+}
+@keyframes snow{
+  from{transform:translateY(-80px)}
+  to{transform:translateY(80px)}
+}
+
+.card{
+  width:min(520px,92vw);
+  background:rgba(15,23,42,.85);
+  border-radius:var(--radius);
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:var(--shadow);
+  padding:26px 22px 22px;
+  text-align:center;
+  backdrop-filter:blur(10px);
+}
+
+h1{
+  margin:0 0 8px;
+  font-size:32px;
+}
+p{margin:0 0 18px;color:var(--muted)}
+
+.gift{
+  width:160px;height:160px;
+  margin:16px auto 18px;
+  border-radius:22px;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05));
+  border:1px solid rgba(255,255,255,.16);
+  position:relative;
+  cursor:pointer;
+  box-shadow:0 16px 40px rgba(0,0,0,.45);
+  animation:wiggle 2.2s ease-in-out infinite;
+}
+@keyframes wiggle{
+  0%,100%{transform:rotate(-1deg)}
+  50%{transform:rotate(1.2deg)}
+}
+.ribbon-v,.ribbon-h{
+  position:absolute;
+  background:linear-gradient(180deg,var(--gold),var(--red));
+}
+.ribbon-v{
+  width:18px;top:0;bottom:0;left:50%;
+  transform:translateX(-50%);
+}
+.ribbon-h{
+  height:18px;left:0;right:0;top:50%;
+  transform:translateY(-50%);
+}
+
+.btn{
+  border:0;
+  border-radius:14px;
+  padding:12px 16px;
+  font-weight:700;
+  cursor:pointer;
+  background:linear-gradient(180deg,var(--gold),#ffb703);
+  color:#111827;
+  box-shadow:0 10px 24px rgba(0,0,0,.35);
+}
+.btn:active{transform:translateY(1px)}
+
+.reveal{
+  display:none;
+  margin-top:16px;
+  border-top:1px solid rgba(255,255,255,.12);
+  padding-top:16px;
+}
+.code{
+  font-family:ui-monospace,Menlo,Consolas,monospace;
+  font-size:16px;
+  letter-spacing:.6px;
+  background:rgba(0,0,0,.35);
+  padding:12px;
+  border-radius:14px;
+  margin-bottom:10px;
+  user-select:all;
+}
+.small{font-size:13px;color:var(--muted)}
+</style>
+</head>
+
+<body>
+<div class="snow"></div>
+
+<div class="card">
+  <h1>🎁 Für dich</h1>
+  <p>Klick auf das Geschenk, um es auszupacken.</p>
+
+  <div class="gift" id="gift">
+    <div class="ribbon-v"></div>
+    <div class="ribbon-h"></div>
+  </div>
+
+  <div class="reveal" id="reveal">
+    <div class="code" id="code">VL03Y-WXLIE-HQLHW</div>
+    <button class="btn" id="copy">Code kopieren</button>
+    <div class="small" id="msg"></div>
+  </div>
+</div>
+
+<script>
+const gift=document.getElementById("gift");
+const reveal=document.getElementById("reveal");
+const copy=document.getElementById("copy");
+const msg=document.getElementById("msg");
+const CODE="VL03Y-WXLIE-HQLHW";
+
+gift.addEventListener("click",()=>{
+  gift.style.display="none";
+  reveal.style.display="block";
+});
+
+copy.addEventListener("click",async()=>{
+  try{
+    await navigator.clipboard.writeText(CODE);
+    msg.textContent="✅ Kopiert! Frohe Weihnachten 🎄";
+  }catch{
+    msg.textContent="Bitte manuell markieren & kopieren.";
+  }
+});
+</script>
+</body>
+</html>
